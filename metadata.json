@@ -1,0 +1,8 @@
+{
+  "name": "StarryGen",
+  "description": "AI Creative Workspace for Image Generation & Visual Storytelling",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

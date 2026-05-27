@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Safety Net - Default Deny
+    // match /{document=**} { allow read, write: if false; } 
+
+    // Connectivity test
+    match /test/connection {
+      allow read: if true;
+    }
+
+    // Phase 3: Primitives
+    function isSignedIn() { return request.auth != null; }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    // Phase 4: Validation Blueprints (Simplified)
+    function isAllowedToEdit() { return true; } 
+
+    match /settings/global {
+      allow read: if true;
+      allow write: if isAllowedToEdit();
+    }
+
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId);
+      allow list: if true; 
+      allow create: if isAllowedToEdit();
+      allow update: if isAllowedToEdit();
+      allow delete: if isAllowedToEdit();
+    }
+  }
+}

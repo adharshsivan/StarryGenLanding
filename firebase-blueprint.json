@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "AppSettings": {
+      "title": "Application Settings",
+      "description": "Global settings for the application layout and text",
+      "type": "object",
+      "properties": {
+        "logoUrl": { "type": "string", "description": "URL of the sidebar logo" },
+        "headerTitle": { "type": "string", "description": "Main title of the dashboard" },
+        "headerDescription": { "type": "string", "description": "Subtext or description of the dashboard" }
+      },
+      "required": ["logoUrl", "headerTitle", "headerDescription"]
+    },
+    "Project": {
+      "title": "Dashboard Project",
+      "description": "A project card shown on the main dashboard",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "tag": { "type": "string" },
+        "flows": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "order": { "type": "number" },
+        "files": { "type": "array" },
+        "blocks": { "type": "array" }
+      },
+      "required": ["title", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/settings/global": {
+      "schema": "AppSettings",
+      "description": "Global settings document"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "List of projects to display"
+    }
+  }
+}
